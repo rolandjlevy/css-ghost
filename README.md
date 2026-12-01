@@ -44,6 +44,8 @@ css-ghost [directory] [directory2] ... [options]
 
 > Commit or stash before using `--delete`. There is no undo.
 
+After deletion, css-ghost automatically runs a **sanity check**: a brace-balance parse on every modified CSS/SCSS/LESS file, then a re-scan to confirm no orphans remain. A green `✅ Verification passed` confirms all clear; any issue prints a targeted warning with the affected files.
+
 ## Config file
 
 For team projects, create `css-ghost.config.js` (or `.css-ghostrc.json`) in your project root. `css-ghost --init` generates it. CLI flags always override config values.

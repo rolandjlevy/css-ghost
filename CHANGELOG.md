@@ -10,6 +10,7 @@ All notable changes to `css-ghost` are documented here.
 
 - **`isGitRepo` and `getGhostTrails`** are now exported from the package root (and typed in `index.d.ts`), so other tools can read ghost-trail git history.
 - **`css-ghost-mcp`** (in `mcp/`): a read-only MCP server with `summarise_orphans`, `find_orphans` and `ghost_trail` tools, so AI assistants can audit unused CSS. Published separately; see `mcp/README.md`.
+- **Post-delete sanity check** — after `--delete` removes orphans, css-ghost automatically runs two verification steps: (1) a brace-balance check on every modified CSS/SCSS/LESS file to catch malformed output, and (2) a re-scan of the same directories to confirm no orphans remain in the edited files. A green `✅ Verification passed` line confirms all clear; failures print a targeted warning and list the affected files.
 
 ---
 

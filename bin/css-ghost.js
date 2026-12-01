@@ -9,6 +9,7 @@ import { runSetup } from '../src/setup.js';
 import { getAiSummary } from '../src/ai.js';
 import { loadConfig, mergeConfig } from '../src/config.js';
 import { runInit } from '../src/init.js';
+import { runVerify } from '../src/verify.js';
 
 const args = process.argv.slice(2);
 
@@ -190,7 +191,15 @@ const aiSummary = useAi ? await getAiSummary(results) : null;
 const { totalAllOrphans } = generateReport(results, outputPath, aiSummary);
 
 if (doDelete) {
-  await deleteOrphans(results, { yes: skipConfirm });
+  const modifiedFiles = results
+    .filter(r => r.orphaned.length > 0 || (r.orphanedVars?.length ?? 0) > 0)
+    .map(r => r.filePath);
+
+  const totalRemoved = await deleteOrphans(results, { yes: skipConfirm });
+
+  if (totalRemoved > 0) {
+    await runVerify(dirs, { ignore, modifiedFiles, totalRemoved });
+  }
 }
 
 // --strict: exit 1 if any orphans were found (for CI / pre-commit hooks)
